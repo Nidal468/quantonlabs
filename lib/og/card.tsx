@@ -3,14 +3,17 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 // Share card for LinkedIn, Slack, iMessage and search previews.
-// Brand standard: white background, 1200x630, 80px clearance on every edge.
+// Dark card matching og-logo.png, 1200x630, 80px clearance on every edge.
+// Logo is the 611x184 white mark, drawn at 240x72 so it stays sharp at 2x.
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
-const INK = "#0B0C0E";
-const INK_MUTED = "#4B5563";
-const RULE = "#E5E7EB";
+const BG = "#0B0C0E";
+const GLOW = "radial-gradient(ellipse 70% 80% at 50% 45%, #1F2147 0%, #16152E 40%, #0B0C0E 100%)";
+const TEXT = "#FFFFFF";
+const TEXT_MUTED = "rgba(255,255,255,0.62)";
+const RULE = "rgba(255,255,255,0.14)";
 const GRADIENT = "linear-gradient(90deg, #2B60EB 0%, #4655EB 25%, #584DEB 50%, #7341EA 75%, #8B37EA 100%)";
 
 type CardInput = {
@@ -24,10 +27,10 @@ const root = process.cwd();
 
 async function assets() {
   const [w500, w700, w800, logo] = await Promise.all([
-    readFile(join(root, "lib/og/fonts/manrope-latin-500-normal.woff")),
-    readFile(join(root, "lib/og/fonts/manrope-latin-700-normal.woff")),
-    readFile(join(root, "lib/og/fonts/manrope-latin-800-normal.woff")),
-    readFile(join(root, "public/images/site/logo-ink@2x.png")),
+    readFile(join(root, "lib/og/fonts/manrope-500.ttf")),
+    readFile(join(root, "lib/og/fonts/manrope-700.ttf")),
+    readFile(join(root, "lib/og/fonts/manrope-800.ttf")),
+    readFile(join(root, "public/images/assets/QL_LOGO_WHITE_TRANSPARENT_v1_1_Aug2026.png")),
   ]);
   return { w500, w700, w800, logo: `data:image/png;base64,${logo.toString("base64")}` };
 }
@@ -44,6 +47,9 @@ export async function renderCard({ section, label, title, meta }: CardInput) {
   const { w500, w700, w800, logo } = await assets();
   title = title.replace(/\s+/g, " ").trim();
   const size = titleSize(title);
+  // The renderer mis-measures some letter + punctuation pairs in Manrope ("y," "p's"),
+  // leaving a wide gap after the word. A zero-width non-joiner between them fixes it.
+  title = title.replace(/([A-Za-z])([,.;:!?'’])/g, "$1‌$2");
 
   return new ImageResponse(
     (
@@ -53,7 +59,8 @@ export async function renderCard({ section, label, title, meta }: CardInput) {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: "#FFFFFF",
+          background: BG,
+          backgroundImage: GLOW,
           fontFamily: "Manrope",
           position: "relative",
         }}
@@ -70,7 +77,7 @@ export async function renderCard({ section, label, title, meta }: CardInput) {
         >
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo} width={218} height={60} alt="" />
+            <img src={logo} width={240} height={72} alt="" />
             <div
               style={{
                 display: "flex",
@@ -78,7 +85,7 @@ export async function renderCard({ section, label, title, meta }: CardInput) {
                 fontWeight: 700,
                 letterSpacing: 3,
                 textTransform: "uppercase",
-                color: INK_MUTED,
+                color: TEXT_MUTED,
               }}
             >
               {label ? `${section} · ${label}` : section}
@@ -91,8 +98,8 @@ export async function renderCard({ section, label, title, meta }: CardInput) {
               fontSize: size,
               fontWeight: 800,
               lineHeight: 1.08,
-              letterSpacing: -2,
-              color: INK,
+              letterSpacing: 0,
+              color: TEXT,
               maxWidth: 1000,
             }}
           >
@@ -108,11 +115,11 @@ export async function renderCard({ section, label, title, meta }: CardInput) {
               paddingTop: 24,
               fontSize: 22,
               fontWeight: 500,
-              color: INK_MUTED,
+              color: TEXT_MUTED,
             }}
           >
             <span>{meta ?? "Quanton OS runs the company so its leadership can lead it."}</span>
-            <span style={{ fontWeight: 700, color: INK }}>quantonlabs.com</span>
+            <span style={{ fontWeight: 700, color: TEXT }}>quantonlabs.com</span>
           </div>
         </div>
       </div>
