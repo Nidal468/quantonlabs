@@ -75,7 +75,7 @@ const schemaOrg = {
   "@type": "Organization",
   name: "Quanton Labs",
   url: "https://quantonlabs.com",
-  logo: "https://quantonlabs.com/images/assets/QL_LOGO_WHITE_TRANSPARENT_v1_0_Feb2026.png",
+  logo: "https://quantonlabs.com/images/site/logo-ink@2x.png",
   description:
     "Quanton Labs builds and operates Quanton OS, an AI-native business system that carries the operating and managing work of an established company on a system of record the company owns, so its leadership can lead.",
   contactPoint: {
@@ -126,16 +126,12 @@ export default function RootLayout({
             gtag('config', 'G-CRKZ7L7PS0');
           `}
         </Script>
-        <Script
-          id="schema-org"
+        <script
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
         />
-        <Script
-          id="schema-product"
+        <script
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaProduct) }}
         />
       </head>

@@ -6,8 +6,9 @@ import { CASES } from "@/content/case-studies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://quantonlabs.com";
-  const lastModified = new Date();
-  const insightIds = livePosts().map(p => p.id);
+  // Date of the last site-wide content release. Update when static pages change.
+  const lastModified = new Date("2026-11-25");
+  const insights = livePosts();
   const caseStudyIds = CASES.map(c => c.id);
 
   return [
@@ -113,9 +114,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    ...insightIds.map(id => ({
-      url: `${baseUrl}/insights/${id}`,
-      lastModified,
+    ...insights.map(p => ({
+      url: `${baseUrl}/insights/${p.id}`,
+      lastModified: new Date(p.updatedAt ?? p.date),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

@@ -268,7 +268,7 @@ export function runHome(ROOT, __icons) {
   function render(){
     const rect=scene.getBoundingClientRect(),total=scene.offsetHeight-innerHeight;
     const p=clamp((-rect.top+64)/total,0,1),vh=innerHeight-64;
-    pbar.style.width=(p*100).toFixed(1)+'%';
+    if(pbar)pbar.style.width=(p*100).toFixed(1)+'%';
     const xpd=ROOT.classList.contains('xpd');
     const a=ease(seg(p,0,.07));
     heroText.style.opacity=1-a;heroText.style.visibility=a>=.99?'hidden':'visible';heroText.style.transform=`translate(-50%,${-24*a}px)`;
