@@ -84,9 +84,8 @@ export default async function InsightPage({
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    articleBody: [post.introduction, post.content, post.conclusion]
-      .filter(Boolean)
-      .join("\n\n"),
+    articleBody: post.content,
+    image: `${SITE}/insights/${post.id}/opengraph-image`,
     datePublished: post.date,
     dateModified: post.updatedAt ?? post.date,
     keywords: post.tags?.join(", "),
@@ -102,7 +101,7 @@ export default async function InsightPage({
       url: SITE,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE}/images/assets/QL_LOGO_WHITE_TRANSPARENT_v1_0_Feb2026.png`,
+        url: `${SITE}/images/site/logo-ink@2x.png`,
       },
     },
     mainEntityOfPage: {
