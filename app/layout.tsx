@@ -49,21 +49,12 @@ export const metadata: Metadata = {
     url: productionUrl,
     siteName: "Quanton Labs",
     type: "website",
-    images: [
-      {
-        url: "https://quantonlabs.com/images/site/og-logo.png",
-        width: 1200,
-        height: 630,
-        alt: "Quanton Labs",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Quanton OS | The AI-Native Business System",
     description:
       "Quanton OS runs the company so its leadership can lead it. An AI-native business system that carries the operating and managing work of an established company on a system of record the company owns.",
-    images: ["https://quantonlabs.com/images/site/og-logo.png"],
   },
   verification: {
     google: "VH98L-PLDlbMMnphknhdQWCZ1xoL8ClYr7wsxRLyUxo",
